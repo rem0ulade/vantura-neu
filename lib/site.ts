@@ -8,7 +8,7 @@ export const SITE = {
   claim: 'Webdesign für Unternehmen.',
   description:
     'Professionelle Firmenwebsites, Relaunches und Landingpages. Design und Umsetzung mit Vantura Studios. Kostenloses Erstgespräch buchen.',
-  email: 'jk@vantura-studios.com',
+  email: 'hello@jonathankokalj.com',
   url: 'https://vantura-studios.com',
   locale: 'de_DE',
 } as const

@@ -2,7 +2,7 @@ export function ClosedSite() {
   return (
     <div className="flex min-h-svh flex-col bg-[#111111] px-6 text-[#f5f5f5] sm:px-12">
       <header className="py-8 text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
-        Vantura Studios
+        Jonathan Kokalj
       </header>
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center py-16">
         <p className="mb-6 text-sm text-white/50">Das war’s.</p>
@@ -10,7 +10,7 @@ export function ClosedSite() {
           Hier gibt’s nichts zu sehen.
         </h1>
         <p className="mt-8 max-w-lg text-base leading-relaxed text-white/60 sm:text-lg">
-          Vantura Studios bietet kein Webdesign mehr an.
+          Diese Seite ist nicht mehr verfügbar.
           <br />
           Danke fürs Vorbeischauen.
         </p>

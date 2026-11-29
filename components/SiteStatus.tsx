@@ -3,10 +3,9 @@
 import { usePathname } from 'next/navigation'
 import { ClosedSite } from '@/components/ClosedSite'
 
-// Keep the closure notice visible on old direct links as well.
-export function SiteStatus({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()?.replace(/\/$/, '')
-  const isLegalPage = pathname === '/impressum' || pathname === '/datenschutz'
+const activeRoutes = new Set(['', '/de', '/en', '/impressum', '/datenschutz'])
 
-  return isLegalPage ? children : <ClosedSite />
+export function SiteStatus({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()?.replace(/\/$/, '') ?? ''
+  return activeRoutes.has(pathname) ? children : <ClosedSite />
 }
