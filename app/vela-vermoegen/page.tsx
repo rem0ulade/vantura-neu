@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Vela Vermögen | Designstudie',
-  description: 'Fiktive Vermögensberatungs-Website. Kein Finanzangebot. Konzeptentwurf von Vantura Studios.',
+  description: 'Fiktive Vermögensberatungs-Website. Kein Finanzangebot. Konzeptentwurf von Jonathan Kokalj.',
   robots: { index: false, follow: false },
 }
 

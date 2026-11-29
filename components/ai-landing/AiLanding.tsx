@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, Boxes, Compass, Minus, Plus, UsersRound } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Boxes, Check, Compass, Minus, Plus, UsersRound } from 'lucide-react'
 import { BOOKING_HREF, SITE } from '@/lib/site'
 import { de, en } from './content'
 import styles from './ai-landing.module.css'
 
-const sectionIds = ['leistungen', 'beispiele', 'ablauf']
+const contactEmail = 'hello@jonathankokalj.com'
 const serviceIcons = [Compass, Boxes, UsersRound]
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
@@ -25,6 +25,7 @@ export function landingMetadata(locale: 'de' | 'en') {
 
 export function AiLanding({ locale }: { locale: 'de' | 'en' }) {
   const t = locale === 'de' ? de : en
+  const sectionIds = ['leistungen', 'beispiele', 'pakete', 'ablauf'].map(id => locale + '-' + id)
   const other = locale === 'de' ? 'en' : 'de'
   return (
     <div lang={locale} className={styles.site}>
@@ -55,8 +56,9 @@ export function AiLanding({ locale }: { locale: 'de' | 'en' }) {
               <p className={styles.intro}>{t.intro}</p>
               <div className={styles.actions}>
                 <a className={styles.button} href={BOOKING_HREF}>{t.work}<ArrowUpRight size={19} aria-hidden="true" /></a>
-                <a className={styles.secondary} href="#beispiele">{t.examplesLink}<ArrowDown size={16} aria-hidden="true" /></a>
+                <a className={styles.secondary} href={'#' + sectionIds[1]}>{t.examplesLink}<ArrowDown size={16} aria-hidden="true" /></a>
               </div>
+              <ul className={styles.trust}>{t.trust.map(point => <li key={point}><Check size={15} aria-hidden="true" />{point}</li>)}</ul>
             </div>
             <div className={styles.art}>
               <Image src={basePath + '/images/workflow-hero.webp'} width={1450} height={816}
@@ -66,9 +68,10 @@ export function AiLanding({ locale }: { locale: 'de' | 'en' }) {
           </div>
         </section>
 
-        <section className={styles.services} id="leistungen" aria-labelledby="services-title">
+        <section className={styles.services} id={sectionIds[0]} aria-labelledby="services-title">
           <div className={styles.shell}>
             <h2 id="services-title">{t.servicesTitle}</h2>
+            <p className={styles.sectionIntro}>{t.servicesIntro}</p>
             <div className={styles.serviceGrid}>
               {t.services.map(([title, text], i) => {
                 const Icon = serviceIcons[i]
@@ -84,7 +87,7 @@ export function AiLanding({ locale }: { locale: 'de' | 'en' }) {
           </div>
         </section>
 
-        <section className={styles.examples} id="beispiele" aria-labelledby="examples-title">
+        <section className={styles.examples} id={sectionIds[1]} aria-labelledby="examples-title">
           <div className={styles.shell + ' ' + styles.split}>
             <div>
               <h2 id="examples-title">{t.examplesTitle}</h2>
@@ -112,20 +115,47 @@ export function AiLanding({ locale }: { locale: 'de' | 'en' }) {
           </div>
         </section>
 
-        <section className={styles.process} id="ablauf" aria-labelledby="process-title">
-          <div className={styles.shell + ' ' + styles.split}>
-            <h2 id="process-title">{t.processTitle}</h2>
-            <div>
-              <p>{t.processText}</p>
-              <ol>{t.process.map(step => <li key={step}>{step}</li>)}</ol>
+        <section className={styles.packages} id={sectionIds[2]} aria-labelledby="packages-title">
+          <div className={styles.shell}>
+            <h2 id="packages-title">{t.packagesTitle}</h2>
+            <p className={styles.sectionIntro}>{t.packagesIntro}</p>
+            <div className={styles.packageGrid}>
+              {t.packages.map(([title, scope, price, features], i) => (
+                <article className={i === 1 ? styles.recommended : undefined} key={title}>
+                  {i === 1 && <p className={styles.recommendation}>{t.recommended}</p>}
+                  <h3>{title}</h3>
+                  <p className={styles.scope}>{scope}</p>
+                  <p className={styles.price}>{price}</p>
+                  <ul>{features.map(feature => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}</ul>
+                </article>
+              ))}
             </div>
+            <p className={styles.pricingNote}>{t.pricingNote}</p>
+          </div>
+        </section>
+
+        <section className={styles.process} id={sectionIds[3]} aria-labelledby="process-title">
+          <div className={styles.shell}>
+            <div className={styles.split}>
+              <h2 id="process-title">{t.processTitle}</h2>
+              <ol>{t.process.map(([title, description]) => (
+                <li key={title}><strong>{title}</strong><p>{description}</p></li>
+              ))}</ol>
+            </div>
+            <aside className={styles.about}>
+              <h3>{t.aboutTitle}</h3>
+              <p>{t.about}</p>
+            </aside>
           </div>
         </section>
 
         <section className={styles.cta} aria-labelledby="contact-title">
           <div className={styles.shell + ' ' + styles.ctaInner}>
             <div><h2 id="contact-title">{t.closing}</h2><p>{t.closingText}</p></div>
-            <a className={styles.button} href={BOOKING_HREF}>{t.contact}<ArrowUpRight size={19} aria-hidden="true" /></a>
+            <div className={styles.contactActions}>
+              <a className={styles.button} href={BOOKING_HREF}>{t.contact}<ArrowUpRight size={19} aria-hidden="true" /></a>
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </div>
           </div>
         </section>
       </main>

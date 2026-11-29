@@ -16,18 +16,18 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
 })
 
-const title = 'Vantura Studios · Website geschlossen'
-const description = 'Diese Website ist geschlossen. Vantura Studios bietet kein Webdesign mehr an.'
+const title = 'Jonathan Kokalj · KI-Beratung für KMU'
+const description = 'KI-Beratung und Workflows für kleine und mittlere Unternehmen. Jonathan Kokalj baut Abläufe, bindet vorhandene Werkzeuge an und schult dein Team.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: title, template: '%s — Vantura Studios' },
+  title: { default: title, template: '%s · Jonathan Kokalj' },
   description,
   openGraph: {
     type: 'website',
     locale: SITE.locale,
     url: SITE.url,
-    siteName: 'Vantura Studios',
+    siteName: 'Jonathan Kokalj',
     title,
     description,
   },

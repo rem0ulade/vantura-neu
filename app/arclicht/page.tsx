@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Arclicht | Designstudie',
-  description: 'Fiktive Media-Agency-Website. Konzeptentwurf von Vantura Studios.',
+  description: 'Fiktive Media-Agency-Website. Konzeptentwurf von Jonathan Kokalj.',
   robots: { index: false, follow: false },
 }
 
