@@ -1,5 +1,7 @@
-import { ClosedSite } from '@/components/ClosedSite'
+import { AiLanding, landingMetadata } from '@/components/ai-landing/AiLanding'
+
+export const metadata = landingMetadata('de')
 
 export default function Home() {
-  return <ClosedSite />
+  return <AiLanding locale="de" />
 }
