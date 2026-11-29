@@ -1,13 +1,12 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Boxes, Check, Compass, Minus, Plus, UsersRound } from 'lucide-react'
 import { BOOKING_HREF, SITE } from '@/lib/site'
 import { de, en } from './content'
+import { InquiryWorkshop } from './InquiryWorkshop'
 import styles from './ai-landing.module.css'
 
 const contactEmail = 'hello@jonathankokalj.com'
 const serviceIcons = [Compass, Boxes, UsersRound]
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 export function landingMetadata(locale: 'de' | 'en') {
   const title = locale === 'de' ? 'KI-Beratung und Workflows · Jonathan Kokalj' : 'AI consulting and workflows · Jonathan Kokalj'
@@ -56,17 +55,14 @@ export function AiLanding({ locale }: { locale: 'de' | 'en' }) {
               <p className={styles.intro}>{t.intro}</p>
               <div className={styles.actions}>
                 <a className={styles.button} href={BOOKING_HREF}>{t.work}<ArrowUpRight size={19} aria-hidden="true" /></a>
-                <a className={styles.secondary} href={'#' + sectionIds[1]}>{t.examplesLink}<ArrowDown size={16} aria-hidden="true" /></a>
+                <a className={styles.secondary} href={'#' + locale + '-demo'}>{locale === 'de' ? 'Demo ausprobieren' : 'Try the demo'}<ArrowDown size={16} aria-hidden="true" /></a>
               </div>
               <ul className={styles.trust}>{t.trust.map(point => <li key={point}><Check size={15} aria-hidden="true" />{point}</li>)}</ul>
             </div>
-            <div className={styles.art}>
-              <Image src={basePath + '/images/workflow-hero.webp'} width={1450} height={816}
-                sizes="(max-width: 740px) 100vw, (max-width: 1280px) 55vw, 740px"
-                priority alt="" />
-            </div>
           </div>
         </section>
+
+        <InquiryWorkshop key={locale} locale={locale} />
 
         <section className={styles.services} id={sectionIds[0]} aria-labelledby="services-title">
           <div className={styles.shell}>
