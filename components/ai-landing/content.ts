@@ -6,11 +6,10 @@ type LandingCopy = {
   nav: readonly string[]
   contact: string
   heroLabel: string
-  title: readonly [string, string]
+  title: string
   intro: string
-  trust: readonly string[]
   work: string
-  examplesLink: string
+  demoLink: string
   servicesTitle: string
   servicesIntro: string
   services: readonly Service[]
@@ -34,12 +33,11 @@ type LandingCopy = {
 export const de: LandingCopy = {
   nav: ['Leistungen', 'Beispiele', 'Pakete', 'Ablauf'],
   contact: 'Kennenlernen',
-  heroLabel: 'KI-Beratung & Workflows für KMU',
-  title: ['KI, die im Alltag', 'Arbeit abnimmt.'],
-  intro: 'Ich baue KI-Workflows für kleine und mittlere Unternehmen. Ich richte die passende Plattform ein, etwa Langdock mit EU-Hosting, binde deine Werkzeuge an und übergebe den Ablauf an dein Team. Datenschutz und Prüfschritte klären wir vorab.',
-  trust: ['EU-Hosting & DSGVO-Check', 'Feste Prüfschritte statt Blindflug', 'Klarer Festpreis zum Start'],
+  heroLabel: 'KI-Workflows für KMU',
+  title: 'KI, die im Alltag Arbeit abnimmt.',
+  intro: 'Ich richte KI-Workflows für kleine und mittlere Unternehmen ein. Die KI erledigt die Vorarbeit, dein Team prüft das Ergebnis und gibt es frei. Ich binde eure Werkzeuge an, setze auf EU-Hosting und vereinbare mit dir einen Festpreis für den Einstieg.',
   work: 'Über einen Ablauf sprechen',
-  examplesLink: 'Beispielabläufe ansehen',
+  demoLink: 'Anfragewerkstatt testen',
   servicesTitle: 'Mehr als eine Prompt-Vorlage. Ein Ablauf, der im Tagesgeschäft trägt.',
   servicesIntro: 'Ich baue den Workflow mit deinen Daten, Werkzeugen und Zuständigkeiten. Dein Team weiß, wann es eingreifen muss und wie es den Ablauf selbst betreibt.',
   services: [
@@ -80,12 +78,11 @@ export const de: LandingCopy = {
 export const en: LandingCopy = {
   nav: ['Services', 'Examples', 'Packages', 'How we work'],
   contact: 'Book a call',
-  heroLabel: 'AI consulting & workflows for SMEs',
-  title: ['AI that takes work', 'off your plate.'],
-  intro: 'I build AI workflows for small and midsize businesses. I set up the right platform, such as Langdock with EU hosting, connect your existing tools and hand over the workflow to your team. We agree on data protection and review steps up front.',
-  trust: ['EU hosting & GDPR review', 'Defined human review steps', 'An agreed fixed price to start'],
+  heroLabel: 'AI workflows for small and midsize businesses',
+  title: 'AI that takes work off your plate.',
+  intro: 'I build AI workflows that handle routine prep work. Your team reviews and approves the results. I connect your existing tools, use EU hosting and agree a fixed price for the first project.',
   work: 'Talk about a workflow',
-  examplesLink: 'Explore examples',
+  demoLink: 'Try the interactive example',
   servicesTitle: 'Beyond prompt templates. Workflows your team can run every day.',
   servicesIntro: 'I build the workflow around your data, tools and responsibilities. Your team knows when to step in and how to run it.',
   services: [
