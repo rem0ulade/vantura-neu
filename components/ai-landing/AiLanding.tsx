@@ -48,16 +48,15 @@ export function AiLanding({ locale }: { locale: 'de' | 'en' }) {
 
       <main id="inhalt">
         <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.shell + ' ' + styles.heroInner}>
+          <div className={styles.shell}>
             <div className={styles.heroCopy}>
               <p className={styles.kicker}>{t.heroLabel}</p>
-              <h1 id="hero-title">{t.title[0]}<br />{' '}<span>{t.title[1]}</span></h1>
+              <h1 id="hero-title">{t.title}</h1>
               <p className={styles.intro}>{t.intro}</p>
               <div className={styles.actions}>
                 <a className={styles.button} href={BOOKING_HREF}>{t.work}<ArrowUpRight size={19} aria-hidden="true" /></a>
-                <a className={styles.secondary} href={'#' + locale + '-demo'}>{locale === 'de' ? 'Demo ausprobieren' : 'Try the demo'}<ArrowDown size={16} aria-hidden="true" /></a>
+                <a className={styles.secondary} href={'#' + locale + '-demo'}>{t.demoLink}<ArrowDown size={16} aria-hidden="true" /></a>
               </div>
-              <ul className={styles.trust}>{t.trust.map(point => <li key={point}><Check size={15} aria-hidden="true" />{point}</li>)}</ul>
             </div>
           </div>
         </section>
