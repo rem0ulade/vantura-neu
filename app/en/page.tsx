@@ -1,7 +1,11 @@
-import { AiLanding, landingMetadata } from '@/components/ai-landing/AiLanding'
+import type { Metadata } from 'next'
+import { ClosedSite } from '@/components/ClosedSite'
 
-export const metadata = landingMetadata('en')
+export const metadata: Metadata = {
+  title: 'I’ve moved',
+  description: 'You can now find Jonathan Kokalj at jonathankokalj.com.',
+}
 
 export default function EnglishHome() {
-  return <AiLanding locale="en" />
+  return <ClosedSite locale="en" />
 }

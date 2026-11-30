@@ -16,8 +16,8 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
 })
 
-const title = 'Jonathan Kokalj · KI-Beratung für KMU'
-const description = 'KI-Beratung und Workflows für kleine und mittlere Unternehmen. Jonathan Kokalj baut Abläufe, bindet vorhandene Werkzeuge an und schult dein Team.'
+const title = 'Jonathan Kokalj · Website umgezogen'
+const description = 'Ihr findet Jonathan Kokalj jetzt auf jonathankokalj.com.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description,
   },
   twitter: { card: 'summary', title, description },
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
 }
 
 export default function RootLayout({
