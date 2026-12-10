@@ -42,6 +42,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="de" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        <meta httpEquiv="refresh" content="0; url=https://www.jonathankokalj.com/" />
+        <link rel="canonical" href="https://www.jonathankokalj.com/" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'window.location.replace("https://www.jonathankokalj.com/");',
+          }}
+        />
+      </head>
       <body className="font-sans antialiased"><SiteStatus>{children}</SiteStatus></body>
     </html>
   )
